@@ -1,9 +1,11 @@
 package com.practice.springboot.controllers;
 
+import com.practice.springboot.dao_entities.primary.UserDao;
 import com.practice.springboot.entities.ErrorResponse;
 import com.practice.springboot.entities.User;
 import com.practice.springboot.exceptions.*;
 import com.practice.springboot.exceptions.IllegalArgumentException;
+import com.practice.springboot.respositories.primary.UserRepository;
 import com.practice.springboot.services.UserService;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,18 +15,41 @@ import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @RestController
 @RequestMapping("/user")
 public class UserController {
 
+
     @Autowired
     private UserService userService;
 
+
+    @GetMapping("/search")
+    public ResponseEntity<UserDao> filterUsers(@ModelAttribute )
+
     @GetMapping("/data")
-    public ResponseEntity<User> getData(@RequestParam String id){
-        User user=userService.getUserData(id);
+    public ResponseEntity<List<UserDao>> getAllData(){
+        var user=userService.getUserData();
         return ResponseEntity.status(HttpStatus.OK).body(user);
+    }
+
+    @GetMapping("/data/{id}")
+    public ResponseEntity<UserDao> getData(@PathVariable Long id){
+        var user=userService.getUserData(id);
+        return ResponseEntity.status(HttpStatus.OK).body(user);
+    }
+
+    @PostMapping("/data")
+    public ResponseEntity<User> createData(){
+        userService.createData();
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/data")
+    public void deleteAllData(){
+        userService.deleteAllUserData();
     }
 
     @PutMapping("/update")
